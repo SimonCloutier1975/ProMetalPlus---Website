@@ -770,3 +770,6 @@ body.sheet-open { overflow: hidden; }
   .about-certs .cert-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 961px) { .about-grid.two .about-mission p { font: 600 1.45rem/1.45 var(--font-head); letter-spacing: .01em; color: #fff; } }
+
+/* Titre des fiches de services : dégradé plus dense, lisible même sur une photo claire */
+.sheet-title { padding-top: 72px; background: linear-gradient(180deg, rgba(12,12,11,0) 0%, rgba(12,12,11,.78) 38%, rgba(12,12,11,.92) 100%); }
