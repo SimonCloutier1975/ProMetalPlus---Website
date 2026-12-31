@@ -96,6 +96,7 @@ Des redirections 301 doivent être mises en place depuis les anciennes adresses.
 ---
 
 ## 3. À compléter avant la mise en ligne
+- [ ] Témoins (Loi 25) : faire valider la bannière, les catégories et la section « Témoins (cookies) » de la politique par la personne responsable de la protection des renseignements personnels ; configurer la bannière Wix en conséquence (voir GUIDE-WIX.md, section 7 bis)
 - [ ] Image « Identification d'équipements » : la maquette utilise une version au code QR flouté (`assets/identification-equipements.png`). L'original, au code lisible, est toujours dans la médiathèque Wix et sur le site actuel : le remplacer là aussi si le code ne doit pas être public.
 - [ ] Valider les phrases des piliers Fierté, Confiance et Flexibilité (rédigées pour la maquette à partir du contenu existant)
 - [x] Photos réelles intégrées depuis la médiathèque Wix actuelle (logo, bannières des services, urgence, entreprise, 12 réalisations, 30 logos clients)

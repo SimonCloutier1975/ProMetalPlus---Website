@@ -263,6 +263,19 @@ Si vous adoptez les pages dynamiques (section 4), ajoutez une redirection 301 po
 
 ---
 
+## 7 bis. Témoins (cookies) et Loi 25
+
+La maquette montre le comportement attendu ; dans Wix, on obtient le même résultat avec la **bannière de témoins intégrée** (le site actuel en a déjà une, réglée pour n'accepter que les témoins essentiels par défaut). Libellés des menus Wix à vérifier, ils changent d'une version à l'autre.
+
+- **Activer la bannière** dans les paramètres de confidentialité et de témoins du site, en français et en anglais (Wix Multilingue).
+- **Boutons** : « Tout refuser » et « Tout accepter » au même niveau visuel (même taille, même couleur), plus « Personnaliser ». Ne pas cacher le refus derrière un lien ou une couleur pâle : la CAI surveille ces pratiques.
+- **Catégories** : Essentiels (toujours actifs), Fonctionnels, Mesure d'audience, Marketing — tous désactivés par défaut sauf les essentiels.
+- **Classer chaque outil ajouté** (Google Analytics, pixel Meta, vidéos YouTube, cartes Google, etc.) dans sa catégorie, pour qu'il reste bloqué jusqu'au consentement.
+- **Lien « Gérer mes témoins »** dans le pied de page, qui rouvre les préférences.
+- **Politique de confidentialité** : y reprendre la section « Témoins (cookies) » de la maquette ; l'adapter si des outils de mesure ou de publicité sont ajoutés.
+- **Durée** : redemander le consentement après 12 mois au plus.
+- Faire valider la configuration finale par la personne responsable de la protection des renseignements personnels.
+
 ## 8. Vitesse de chargement
 
 Les pages actuelles sont lourdes. Pour les alléger :

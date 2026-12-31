@@ -249,3 +249,53 @@ const setupForm = (form, { success, needsFile = false }) => {
 };
 setupForm(document.getElementById('quote-form'), { success: T.quoteOk });
 setupForm(document.getElementById('job-form'), { success: T.jobOk, needsFile: true });
+
+// Témoins (Loi 25) : bannière de consentement et préférences par catégorie.
+// Seuls les témoins essentiels sont actifs par défaut ; le choix est conservé 12 mois.
+// Les scripts non essentiels ajoutés plus tard doivent attendre window.pmpConsent ou l'événement « pmp:consent ».
+const CONSENT_KEY = 'pmp-consent-v1';
+const CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+const CATEGORIES = ['functional', 'analytics', 'marketing'];
+const readConsent = () => {
+  try {
+    const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (c && typeof c.date === 'number' && Date.now() - c.date < CONSENT_MAX_AGE) return c;
+  } catch (_) {}
+  return null;
+};
+const cookieBanner = document.getElementById('cookie-banner');
+const cookiePrefs = document.getElementById('temoins');
+const showBanner = (visible) => {
+  cookieBanner.hidden = !visible;
+  document.body.classList.toggle('has-cookie-banner', visible);
+};
+const writeConsent = (choices) => {
+  const c = { ...choices, date: Date.now() };
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch (_) {}
+  window.pmpConsent = c;
+  document.dispatchEvent(new CustomEvent('pmp:consent', { detail: c }));
+  showBanner(false);
+};
+const openCookiePrefs = () => {
+  const c = readConsent() || {};
+  CATEGORIES.forEach((k) => { cookiePrefs.querySelector(`[name="${k}"]`).checked = !!c[k]; });
+  openDialog(cookiePrefs, '#temoins');
+};
+document.querySelectorAll('[data-cookie-prefs]').forEach((el) =>
+  el.addEventListener('click', (e) => { e.preventDefault(); openCookiePrefs(); })
+);
+document.querySelectorAll('[data-consent]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.consent;
+    const choices = {};
+    CATEGORIES.forEach((k) => {
+      choices[k] = action === 'accept' ? true : action === 'save' ? cookiePrefs.querySelector(`[name="${k}"]`).checked : false;
+    });
+    writeConsent(choices);
+    if (location.hash === '#temoins') { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} }
+    if (cookiePrefs.open) cookiePrefs.close();
+  })
+);
+window.pmpConsent = readConsent();
+showBanner(!window.pmpConsent);
+if (location.hash === '#temoins') openCookiePrefs();
