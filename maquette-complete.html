@@ -752,6 +752,23 @@ body.sheet-open { overflow: hidden; }
 }
 @media (max-width: 640px) { .pillars { margin-top: 48px; } .pillars li { padding: 24px 20px; } .pillar-icon { width: 54px; height: 54px; } .pillar-icon svg { width: 28px; height: 28px; } }
 
+/* ---------- Section Entreprise : grille à 2 colonnes sous les piliers ---------- */
+.about-grid.two { grid-template-columns: 1fr 1fr; }
+.about-grid.two > :last-child { grid-column: auto; }
+@media (max-width: 960px) { .about-grid.two { grid-template-columns: 1fr; } }
+
+/* ---------- Piliers, puis bande « Au quotidien » (4 valeurs) ---------- */
+.pillars-wrap { margin-top: 64px; border-radius: var(--radius); overflow: hidden; }
+.pillars-wrap .pillars { margin: 0; border-radius: 0; }
+.daily { background: #262625; padding: 22px 32px 26px; }
+.daily-title { margin: 0 0 14px; color: var(--silver); font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+.daily ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.daily li { background: rgba(255,255,255,.06); border-top: 3px solid var(--accent); border-radius: 0 0 8px 8px; padding: 12px 14px; }
+.daily strong { display: block; color: #fff; font: 700 1.05rem/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .04em; }
+.daily span { display: block; color: var(--silver); font-size: .82rem; line-height: 1.45; }
+@media (max-width: 960px) { .daily ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .daily ul { grid-template-columns: 1fr; } .daily { padding: 20px; } }
+
 </style>
   <script type="application/ld+json">
   {
@@ -1126,31 +1143,37 @@ body.sheet-open { overflow: hidden; }
           </div>
         </div>
 
+        <div class="pillars-wrap">
         <ul class="pillars" aria-label="Nos piliers">
           <li>
             <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path class="fill" d="M12 7.2l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg></span>
             <div>
-              <h3>Fierté</h3>
-              <p>Une entreprise d'ici, fière de livrer un travail irréprochable depuis 1991.</p>
-            </div>
+                <h3>Fierté</h3>
+                <p>Une entreprise d'ici, fière de livrer un travail irréprochable depuis 1991.</p>
+              </div>
           </li>
           <li>
             <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12l4-4 4 2 3-2 3 1 4-1 2 4"/><path d="M6 8l-1 6 5 5c.8.8 2 .8 2.8 0l5.7-5.7"/><path d="M10 10l3 3m-1-4l3 3m-6 1l2.5 2.5"/></svg></span>
             <div>
-              <h3>Confiance</h3>
-              <p>Des clients majeurs nous confient leurs projets et leurs urgences, année après année.</p>
-            </div>
+                <h3>Confiance</h3>
+                <p>Des clients majeurs nous confient leurs projets et leurs urgences, année après année.</p>
+              </div>
           </li>
           <li>
             <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></svg></span>
             <div>
-              <h3>Flexibilité</h3>
-              <p>Nous nous adaptons aux besoins de nos clients et de nos employés, sur mesure.</p>
-            </div>
+                <h3>Flexibilité</h3>
+                <p>Nous nous adaptons aux besoins de nos clients et de nos employés, sur mesure.</p>
+              </div>
           </li>
         </ul>
+        <div class="daily">
+          <p class="daily-title">Au quotidien, nous visons l'excellence par :</p>
+          <ul><li><strong>Qualité</strong><span>Produits, services, relations, communications</span></li><li><strong>Savoir</strong><span>Développement du savoir, formation continue</span></li><li><strong>Respect des autres</strong><span>Clients, employés, fournisseurs</span></li><li><strong>Santé et bien-être</strong><span>Santé-sécurité et atmosphère de travail en harmonie</span></li></ul>
+        </div>
+        </div>
 
-        <div class="about-grid">
+        <div class="about-grid two">
           <article class="about-card">
             <h3>Historique</h3>
             <p>Pro-Métal Plus est une société qui a vu le jour en 1991 et qui est établie au 12, boulevard des Sources à Deschambault-Grondines, dans le parc industriel.</p>
@@ -1182,18 +1205,6 @@ body.sheet-open { overflow: hidden; }
               </ul>
             </article>
           </div>
-
-          <article class="about-card">
-            <h3>Valeurs</h3>
-            <p>Pro-Métal Plus vise l'excellence dans tous les domaines d'activités de l'entreprise :</p>
-            <ul class="values">
-              <li><strong>Qualité</strong><span>Produits, services, relations, communications</span></li>
-              <li><strong>Respect des autres</strong><span>Clients, employés, fournisseurs</span></li>
-              <li><strong>Savoir</strong><span>Développement du savoir, formation continue</span></li>
-              <li><strong>Flexibilité</strong><span>S'adapter aux besoins des clients et des employés</span></li>
-              <li><strong>Santé et bien-être</strong><span>Santé-sécurité et atmosphère de travail en harmonie</span></li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>

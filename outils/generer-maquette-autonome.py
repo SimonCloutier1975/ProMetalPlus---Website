@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Génère les maquettes autonomes (un seul fichier chacune, CSS/JS/images locales intégrés) :
-  maquette-complete.html     (français)
-  maquette-complete-en.html  (anglais)
+  maquette-complete.html / maquette-complete-en.html   site (français / anglais)
 La version anglaise (index-en.html) est regénérée au préalable.
 
 Usage : python3 outils/generer-maquette-autonome.py   (depuis la racine du dépôt)
@@ -27,21 +26,19 @@ def data_uri(match):
 
 
 VARIANTES = [
-    # (source, fichier généré, classe de thème)
-    ("index.html", "maquette-complete.html", ""),
-    ("index-en.html", "maquette-complete-en.html", ""),
+    # (source, fichier généré, préfixe des liens FR/EN, transformation éventuelle)
+    ("index.html", "maquette-complete.html", "maquette-complete", None),
+    ("index-en.html", "maquette-complete-en.html", "maquette-complete", None),
 ]
 
-for source, cible, theme in VARIANTES:
+for source, cible, prefixe, transformation in VARIANTES:
     html = (racine / source).read_text(encoding="utf-8")
+    if transformation:
+        html = transformation(html)
     html = re.sub(r'src="(assets/[^"]+\.(?:png|jpe?g|svg|webp))"', data_uri, html)
     html = html.replace('<link rel="stylesheet" href="assets/styles.css">', f"<style>\n{css}\n</style>")
     html = html.replace('<script src="assets/main.js"></script>', f"<script>\n{js}\n</script>")
-    prefixe = "maquette-logo" if theme else "maquette-complete"
     html = html.replace('href="index-en.html"', f'href="{prefixe}-en.html"').replace('href="index.html"', f'href="{prefixe}.html"')
-    if theme:
-        html = re.sub(r'<html lang="([^"]+)">', rf'<html lang="\1" class="{theme}">', html, count=1)
-        assert f'class="{theme}"' in html
     assert 'href="assets/' not in html and 'src="assets/' not in html, "ressource locale non intégrée"
     (racine / cible).write_text(html, encoding="utf-8")
     print(cible, "généré")
