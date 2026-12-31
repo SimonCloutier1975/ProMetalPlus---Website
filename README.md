@@ -96,6 +96,7 @@ Des redirections 301 doivent être mises en place depuis les anciennes adresses.
 ---
 
 ## 3. À compléter avant la mise en ligne
+- [ ] Image « Identification d'équipements » : la maquette utilise une version au code QR flouté (`assets/identification-equipements.png`). L'original, au code lisible, est toujours dans la médiathèque Wix et sur le site actuel : le remplacer là aussi si le code ne doit pas être public.
 - [ ] Valider les phrases des piliers Fierté, Confiance et Flexibilité (rédigées pour la maquette à partir du contenu existant)
 - [x] Photos réelles intégrées depuis la médiathèque Wix actuelle (logo, bannières des services, urgence, entreprise, 12 réalisations, 30 logos clients)
 - [ ] Vérifier le choix des photos (en particulier celle du haut de page) et préciser les titres des réalisations
