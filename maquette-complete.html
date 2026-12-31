@@ -752,22 +752,12 @@ body.sheet-open { overflow: hidden; }
 }
 @media (max-width: 640px) { .pillars { margin-top: 48px; } .pillars li { padding: 24px 20px; } .pillar-icon { width: 54px; height: 54px; } .pillar-icon svg { width: 28px; height: 28px; } }
 
-/* ---------- Piliers et valeurs regroupés (chaque pilier coiffe ses valeurs) ---------- */
-.pillars-grouped li { flex-direction: column; align-items: stretch; gap: 16px; }
-.g-head { display: flex; align-items: center; gap: 18px; }
-.g-values { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 12px; }
-.pillars-grouped .g-values li { display: block; padding: 0 0 0 14px; border-left: 3px solid var(--accent); border-top: 0; }
-.g-values strong { display: block; font: 700 1.05rem/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .04em; color: #fff; }
-.g-values span { display: block; font-size: .85rem; line-height: 1.45; color: var(--silver); }
+/* ---------- Section Entreprise : grille à 2 colonnes sous les piliers ---------- */
 .about-grid.two { grid-template-columns: 1fr 1fr; }
 .about-grid.two > :last-child { grid-column: auto; }
-@media (max-width: 960px) {
-  .about-grid.two { grid-template-columns: 1fr; }
-  .pillars-grouped > li + li { border-left: 0; border-top: 2px solid var(--accent); }
-}
+@media (max-width: 960px) { .about-grid.two { grid-template-columns: 1fr; } }
 
-
-/* ---------- Variante proposition 2 : piliers, puis bande « Au quotidien » ---------- */
+/* ---------- Piliers, puis bande « Au quotidien » (4 valeurs) ---------- */
 .pillars-wrap { margin-top: 64px; border-radius: var(--radius); overflow: hidden; }
 .pillars-wrap .pillars { margin: 0; border-radius: 0; }
 .daily { background: #262625; padding: 22px 32px 26px; }
@@ -1153,46 +1143,35 @@ body.sheet-open { overflow: hidden; }
           </div>
         </div>
 
-        <ul class="pillars pillars-grouped" aria-label="Nos piliers et nos valeurs">
+        <div class="pillars-wrap">
+        <ul class="pillars" aria-label="Nos piliers">
           <li>
-            <div class="g-head">
-              <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path class="fill" d="M12 7.2l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg></span>
-              <div>
+            <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path class="fill" d="M12 7.2l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg></span>
+            <div>
                 <h3>Fierté</h3>
                 <p>Une entreprise d'ici, fière de livrer un travail irréprochable depuis 1991.</p>
               </div>
-            </div>
-            <ul class="g-values">
-              <li><strong>Qualité</strong><span>Produits, services, relations, communications</span></li>
-              <li><strong>Savoir</strong><span>Développement du savoir, formation continue</span></li>
-            </ul>
           </li>
           <li>
-            <div class="g-head">
-              <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12l4-4 4 2 3-2 3 1 4-1 2 4"/><path d="M6 8l-1 6 5 5c.8.8 2 .8 2.8 0l5.7-5.7"/><path d="M10 10l3 3m-1-4l3 3m-6 1l2.5 2.5"/></svg></span>
-              <div>
+            <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12l4-4 4 2 3-2 3 1 4-1 2 4"/><path d="M6 8l-1 6 5 5c.8.8 2 .8 2.8 0l5.7-5.7"/><path d="M10 10l3 3m-1-4l3 3m-6 1l2.5 2.5"/></svg></span>
+            <div>
                 <h3>Confiance</h3>
                 <p>Des clients majeurs nous confient leurs projets et leurs urgences, année après année.</p>
               </div>
-            </div>
-            <ul class="g-values">
-              <li><strong>Respect des autres</strong><span>Clients, employés, fournisseurs</span></li>
-              <li><strong>Santé et bien-être</strong><span>Santé-sécurité et atmosphère de travail en harmonie</span></li>
-            </ul>
           </li>
           <li>
-            <div class="g-head">
-              <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></svg></span>
-              <div>
+            <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></svg></span>
+            <div>
                 <h3>Flexibilité</h3>
                 <p>Nous nous adaptons aux besoins de nos clients et de nos employés, sur mesure.</p>
               </div>
-            </div>
-            <ul class="g-values">
-              <li><strong>Au quotidien</strong><span>S'adapter aux besoins des clients et des employés</span></li>
-            </ul>
           </li>
         </ul>
+        <div class="daily">
+          <p class="daily-title">Au quotidien, nous visons l'excellence par :</p>
+          <ul><li><strong>Qualité</strong><span>Produits, services, relations, communications</span></li><li><strong>Savoir</strong><span>Développement du savoir, formation continue</span></li><li><strong>Respect des autres</strong><span>Clients, employés, fournisseurs</span></li><li><strong>Santé et bien-être</strong><span>Santé-sécurité et atmosphère de travail en harmonie</span></li></ul>
+        </div>
+        </div>
 
         <div class="about-grid two">
           <article class="about-card">

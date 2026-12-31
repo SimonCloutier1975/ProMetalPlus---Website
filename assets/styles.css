@@ -734,22 +734,12 @@ body.sheet-open { overflow: hidden; }
 }
 @media (max-width: 640px) { .pillars { margin-top: 48px; } .pillars li { padding: 24px 20px; } .pillar-icon { width: 54px; height: 54px; } .pillar-icon svg { width: 28px; height: 28px; } }
 
-/* ---------- Piliers et valeurs regroupés (chaque pilier coiffe ses valeurs) ---------- */
-.pillars-grouped li { flex-direction: column; align-items: stretch; gap: 16px; }
-.g-head { display: flex; align-items: center; gap: 18px; }
-.g-values { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 12px; }
-.pillars-grouped .g-values li { display: block; padding: 0 0 0 14px; border-left: 3px solid var(--accent); border-top: 0; }
-.g-values strong { display: block; font: 700 1.05rem/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .04em; color: #fff; }
-.g-values span { display: block; font-size: .85rem; line-height: 1.45; color: var(--silver); }
+/* ---------- Section Entreprise : grille à 2 colonnes sous les piliers ---------- */
 .about-grid.two { grid-template-columns: 1fr 1fr; }
 .about-grid.two > :last-child { grid-column: auto; }
-@media (max-width: 960px) {
-  .about-grid.two { grid-template-columns: 1fr; }
-  .pillars-grouped > li + li { border-left: 0; border-top: 2px solid var(--accent); }
-}
+@media (max-width: 960px) { .about-grid.two { grid-template-columns: 1fr; } }
 
-
-/* ---------- Variante proposition 2 : piliers, puis bande « Au quotidien » ---------- */
+/* ---------- Piliers, puis bande « Au quotidien » (4 valeurs) ---------- */
 .pillars-wrap { margin-top: 64px; border-radius: var(--radius); overflow: hidden; }
 .pillars-wrap .pillars { margin: 0; border-radius: 0; }
 .daily { background: #262625; padding: 22px 32px 26px; }

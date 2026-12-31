@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Génère les maquettes autonomes (un seul fichier chacune, CSS/JS/images locales intégrés) :
   maquette-complete.html / maquette-complete-en.html   site (français / anglais)
-  maquette-p2.html       / maquette-p2-en.html         variante de comparaison (proposition 2 des valeurs)
 La version anglaise (index-en.html) est regénérée au préalable.
 
 Usage : python3 outils/generer-maquette-autonome.py   (depuis la racine du dépôt)
@@ -26,15 +25,10 @@ def data_uri(match):
     return f'src="data:{type_mime};base64,{base64.b64encode(chemin.read_bytes()).decode()}"'
 
 
-from variante_valeurs_p2 import transformer as variante_p2  # noqa: E402
-
 VARIANTES = [
     # (source, fichier généré, préfixe des liens FR/EN, transformation éventuelle)
     ("index.html", "maquette-complete.html", "maquette-complete", None),
     ("index-en.html", "maquette-complete-en.html", "maquette-complete", None),
-    # Variante de comparaison : section Entreprise selon la proposition 2
-    ("index.html", "maquette-p2.html", "maquette-p2", lambda h: variante_p2(h, "fr")),
-    ("index-en.html", "maquette-p2-en.html", "maquette-p2", lambda h: variante_p2(h, "en")),
 ]
 
 for source, cible, prefixe, transformation in VARIANTES:
