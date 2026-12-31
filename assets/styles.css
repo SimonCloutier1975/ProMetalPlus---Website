@@ -750,3 +750,23 @@ body.sheet-open { overflow: hidden; }
 .daily span { display: block; color: var(--silver); font-size: .82rem; line-height: 1.45; }
 @media (max-width: 960px) { .daily ul { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .daily ul { grid-template-columns: 1fr; } .daily { padding: 20px; } }
+
+/* ---------- Section Entreprise : grille équilibrée ---------- */
+/* Rangée 1 : Historique et Mission à la même hauteur ; rangée 2 : Spécialités et certifications sur toute la largeur */
+.about-grid.two { align-items: stretch; }
+.about-grid.two .about-card { height: 100%; }
+.about-grid.two .about-mission { display: flex; flex-direction: column; justify-content: center; }
+.about-mission p { font-size: 1.15rem; line-height: 1.65; }
+.about-grid.two .checks { columns: 2; column-gap: 28px; }
+.about-grid.two .checks li { break-inside: avoid; }
+.about-certs { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(220px, 1fr) 3fr; gap: 24px 32px; align-items: center; }
+.about-grid.two > .about-certs:last-child { grid-column: 1 / -1; }
+.about-certs-intro h3.mt { margin-top: 14px; }
+.about-certs-intro p { margin-bottom: 0; }
+.about-certs .cert-grid { grid-template-columns: repeat(4, 1fr); margin: 0; }
+@media (max-width: 1080px) { .about-grid.two .checks { columns: 1; } }
+@media (max-width: 960px) {
+  .about-certs { grid-template-columns: 1fr; }
+  .about-certs .cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 961px) { .about-grid.two .about-mission p { font: 600 1.45rem/1.45 var(--font-head); letter-spacing: .01em; color: #fff; } }
