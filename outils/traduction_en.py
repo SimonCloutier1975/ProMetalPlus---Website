@@ -230,6 +230,8 @@ TR = {
     "(s'ouvre dans un nouvel onglet)": "(opens in a new tab)",
     "Suivez-nous": "Follow us",
     "Nos piliers": "Our pillars",
+    "Nos piliers et nos valeurs": "Our pillars and values",
+    "Au quotidien": "Every day",
     "Fierté": "Pride",
     "Une entreprise d'ici, fière de livrer un travail irréprochable depuis 1991.": "A local company, proud to deliver flawless work since 1991.",
     "Confiance": "Trust",
