@@ -792,6 +792,53 @@ body.sheet-open { overflow: hidden; }
 /* Titre des fiches de services : dégradé plus dense, lisible même sur une photo claire */
 .sheet-title { padding-top: 72px; background: linear-gradient(180deg, rgba(12,12,11,0) 0%, rgba(12,12,11,.78) 38%, rgba(12,12,11,.92) 100%); }
 
+/* ---------- Témoins : bannière de consentement et préférences ---------- */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; max-width: 1100px; margin: 0 auto; background: var(--brushed), linear-gradient(180deg, #1c1c1b, #121211); color: #fff; border-radius: var(--radius); border-top: 4px solid var(--accent); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.cookie-banner[hidden] { display: none; }
+.cookie-inner { display: flex; align-items: center; gap: 20px 32px; padding: 20px 24px; }
+.cookie-msg { flex: 1; min-width: 0; }
+.cookie-title { margin: 0 0 4px; font: 700 1.25rem/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .04em; }
+.cookie-msg p:not(.cookie-title) { margin: 0; color: var(--silver); font-size: .9rem; line-height: 1.5; }
+.cookie-msg a { color: #fff; font-weight: 600; }
+.cookie-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: none; }
+/* « Tout refuser » et « Tout accepter » ont exactement le même poids visuel */
+.btn-consent { background: #fff; color: var(--ink); border-color: #fff; min-width: 140px; }
+.btn-consent:hover { background: #e9e8e6; border-color: #e9e8e6; }
+.cookie-link { background: none; border: 0; padding: 10px 6px; color: #fff; font: 600 .92rem/1 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cookie-link:hover { color: var(--red-bright); }
+body.has-cookie-banner .call-fab { display: none; }
+.cookie-prefs { width: min(640px, calc(100% - 32px)); }
+.consent-list { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 10px; }
+.consent-list li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; background: var(--slate-100); border-radius: 8px; }
+.consent-list strong { display: block; font: 700 1.1rem/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .04em; }
+.consent-list span { color: var(--slate-600); font-size: .88rem; }
+.switch { position: relative; display: inline-flex; align-items: center; gap: 10px; flex: none; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-ui { width: 48px; height: 28px; border-radius: 999px; background: #b9b8b5; position: relative; transition: background .2s; }
+.switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); transition: transform .2s; }
+.switch input:checked + .switch-ui { background: var(--accent); }
+.switch input:checked + .switch-ui::after { transform: translateX(20px); }
+.switch input:disabled + .switch-ui { background: #6b6a67; cursor: not-allowed; }
+.switch input:focus-visible + .switch-ui { outline: 3px solid var(--accent); outline-offset: 2px; }
+.switch em { font-style: normal; font-size: .78rem; font-weight: 600; color: var(--slate-600); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cookie-prefs .btn-consent { background: #fff; color: var(--ink); border-color: var(--ink); }
+.cookie-prefs .btn-consent:hover { background: var(--slate-100); }
+.consent-actions .btn { flex: 1 1 160px; }
+.consent-note { margin: 14px 0 0; font-size: .82rem; color: var(--slate-600); }
+.consent-note a { color: var(--accent); font-weight: 600; }
+@media (max-width: 860px) {
+  .cookie-inner { flex-direction: column; align-items: stretch; }
+  .cookie-actions .btn-consent { flex: 1 1 140px; }
+  .cookie-link { align-self: center; }
+}
+@media (max-width: 640px) {
+  .cookie-banner { left: 8px; right: 8px; bottom: 8px; }
+  .cookie-inner { padding: 16px; }
+}
+.cookie-actions .btn-consent { width: 164px; min-width: 0; }
+@media (max-width: 860px) { .cookie-actions .btn-consent { width: auto; } }
+
 </style>
   <script type="application/ld+json">
   {
@@ -1380,6 +1427,7 @@ body.sheet-open { overflow: hidden; }
         <a href="#realisations">Réalisations</a>
         <a href="#carrieres">Carrières</a>
         <a href="#confidentialite" data-privacy>Politique de confidentialité</a>
+        <a href="#temoins" data-cookie-prefs>Gérer mes témoins</a>
       </nav>
       <div>
         <h3>Urgence 24/7</h3>
@@ -1390,7 +1438,7 @@ body.sheet-open { overflow: hidden; }
           <a href="https://www.linkedin.com/company/pro-m%C3%A9tal-plus/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (s'ouvre dans un nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v11M6 5v.01M10 20v-6a3 3 0 0 1 6 0v6M10 9v11"/></svg></a>
         </div>
       </div>
-      <p class="copy">© <span id="year">2026</span> Pro-Métal Plus inc. Tous droits réservés. · <a href="#confidentialite" data-privacy>Politique de confidentialité</a></p>
+      <p class="copy">© <span id="year">2026</span> Pro-Métal Plus inc. Tous droits réservés. · <a href="#confidentialite" data-privacy>Politique de confidentialité</a> · <a href="#temoins" data-cookie-prefs>Gérer mes témoins</a></p>
     </div>
   </footer>
 
@@ -1590,6 +1638,18 @@ body.sheet-open { overflow: hidden; }
         <li>Nous conformer aux lois et règlements applicables.</li>
       </ul>
 
+      <h3 id="politique-temoins">Témoins (cookies)</h3>
+      <p>Un témoin est un petit fichier enregistré par votre navigateur lorsque vous visitez un site Web. Notre site utilise des témoins et des technologies semblables, regroupés en quatre catégories :</p>
+      <ul>
+        <li><strong>Essentiels :</strong> nécessaires au fonctionnement et à la sécurité du site, par exemple la protection contre les robots et l'enregistrement de vos choix en matière de témoins. Ils ne peuvent pas être désactivés.</li>
+        <li><strong>Fonctionnels :</strong> mémorisent vos préférences, comme la langue d'affichage. Désactivés par défaut.</li>
+        <li><strong>Mesure d'audience :</strong> nous aident à comprendre, de façon globale, comment le site est consulté afin de l'améliorer. Désactivés par défaut.</li>
+        <li><strong>Marketing :</strong> servent à mesurer l'efficacité de nos publicités ou à vous présenter des contenus pertinents sur d'autres sites. Désactivés par défaut.</li>
+      </ul>
+      <p>Les témoins non essentiels ne sont activés qu'avec votre consentement, donné au moyen de la bannière affichée lors de votre première visite. Vous pouvez modifier votre choix en tout temps grâce au lien « Gérer mes témoins », au bas de chaque page. Votre choix est conservé 12 mois ; nous vous le redemanderons ensuite.</p>
+      <p>Certains contenus du site proviennent de tiers : les images sont hébergées par Wix.com et les polices de caractères par Google Fonts. Ces services reçoivent l'adresse IP de votre appareil afin d'afficher ces contenus. Vous pouvez aussi bloquer ou supprimer les témoins dans les réglages de votre navigateur.</p>
+      <p><button type="button" class="btn btn-line btn-sm" data-cookie-prefs>Gérer mes témoins</button></p>
+
       <h3>Stockage des renseignements</h3>
       <p>Notre site est hébergé sur la plateforme Wix.com, qui nous fournit la plateforme en ligne nous permettant de vous offrir nos produits et services. Vos données peuvent être stockées par le biais du stockage de données, des bases de données et des applications générales de Wix.com, sur des serveurs sécurisés protégés par un pare-feu.</p>
 
@@ -1618,6 +1678,53 @@ body.sheet-open { overflow: hidden; }
       <figcaption><span class="lb-caption"></span><span class="lb-count"></span></figcaption>
     </figure>
     <button class="lb-nav lb-next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-msg">
+        <p class="cookie-title" id="cookie-title">Votre vie privée, votre choix</p>
+        <p>Nous utilisons des témoins essentiels au fonctionnement du site. Avec votre accord, nous pourrions aussi utiliser des témoins fonctionnels, de mesure d'audience et de marketing. Vous pouvez modifier votre choix en tout temps. <a href="#confidentialite" data-privacy>En savoir plus</a></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-consent" data-consent="refuse">Tout refuser</button>
+        <button type="button" class="btn btn-consent" data-consent="accept">Tout accepter</button>
+        <button type="button" class="cookie-link" data-cookie-prefs>Personnaliser</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="sheet policy cookie-prefs" id="temoins" aria-labelledby="t-temoins">
+    <button class="sheet-close" type="button" aria-label="Fermer">×</button>
+    <div class="policy-body">
+      <p class="eyebrow">Témoins (cookies)</p>
+      <h2 id="t-temoins">Gérer mes témoins</h2>
+      <p>Choisissez les catégories de témoins que vous acceptez. Seuls les témoins essentiels sont actifs par défaut.</p>
+      <ul class="consent-list">
+        <li>
+          <div><strong>Essentiels</strong><span>Fonctionnement et sécurité du site, enregistrement de vos choix.</span></div>
+          <label class="switch"><input type="checkbox" checked disabled aria-label="Essentiels"><span class="switch-ui" aria-hidden="true"></span><em>Toujours actifs</em></label>
+        </li>
+        <li>
+          <div><strong>Fonctionnels</strong><span>Mémorisation de vos préférences, comme la langue.</span></div>
+          <label class="switch"><input type="checkbox" name="functional" aria-label="Fonctionnels"><span class="switch-ui" aria-hidden="true"></span></label>
+        </li>
+        <li>
+          <div><strong>Mesure d'audience</strong><span>Statistiques globales de fréquentation, pour améliorer le site.</span></div>
+          <label class="switch"><input type="checkbox" name="analytics" aria-label="Mesure d'audience"><span class="switch-ui" aria-hidden="true"></span></label>
+        </li>
+        <li>
+          <div><strong>Marketing</strong><span>Mesure de l'efficacité de nos publicités et contenus pertinents sur d'autres sites.</span></div>
+          <label class="switch"><input type="checkbox" name="marketing" aria-label="Marketing"><span class="switch-ui" aria-hidden="true"></span></label>
+        </li>
+      </ul>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-consent" data-consent="refuse">Tout refuser</button>
+        <button type="button" class="btn btn-consent" data-consent="accept">Tout accepter</button>
+        <button type="button" class="btn btn-primary" data-consent="save">Enregistrer mes choix</button>
+      </div>
+      <p class="consent-note"><a href="#confidentialite" data-privacy>Politique de confidentialité</a> · Votre choix est conservé 12 mois.</p>
+    </div>
   </dialog>
 
   <a href="tel:+14182864949" class="call-fab" aria-label="Appeler Pro-Métal Plus">
@@ -1876,6 +1983,56 @@ const setupForm = (form, { success, needsFile = false }) => {
 };
 setupForm(document.getElementById('quote-form'), { success: T.quoteOk });
 setupForm(document.getElementById('job-form'), { success: T.jobOk, needsFile: true });
+
+// Témoins (Loi 25) : bannière de consentement et préférences par catégorie.
+// Seuls les témoins essentiels sont actifs par défaut ; le choix est conservé 12 mois.
+// Les scripts non essentiels ajoutés plus tard doivent attendre window.pmpConsent ou l'événement « pmp:consent ».
+const CONSENT_KEY = 'pmp-consent-v1';
+const CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+const CATEGORIES = ['functional', 'analytics', 'marketing'];
+const readConsent = () => {
+  try {
+    const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (c && typeof c.date === 'number' && Date.now() - c.date < CONSENT_MAX_AGE) return c;
+  } catch (_) {}
+  return null;
+};
+const cookieBanner = document.getElementById('cookie-banner');
+const cookiePrefs = document.getElementById('temoins');
+const showBanner = (visible) => {
+  cookieBanner.hidden = !visible;
+  document.body.classList.toggle('has-cookie-banner', visible);
+};
+const writeConsent = (choices) => {
+  const c = { ...choices, date: Date.now() };
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch (_) {}
+  window.pmpConsent = c;
+  document.dispatchEvent(new CustomEvent('pmp:consent', { detail: c }));
+  showBanner(false);
+};
+const openCookiePrefs = () => {
+  const c = readConsent() || {};
+  CATEGORIES.forEach((k) => { cookiePrefs.querySelector(`[name="${k}"]`).checked = !!c[k]; });
+  openDialog(cookiePrefs, '#temoins');
+};
+document.querySelectorAll('[data-cookie-prefs]').forEach((el) =>
+  el.addEventListener('click', (e) => { e.preventDefault(); openCookiePrefs(); })
+);
+document.querySelectorAll('[data-consent]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.consent;
+    const choices = {};
+    CATEGORIES.forEach((k) => {
+      choices[k] = action === 'accept' ? true : action === 'save' ? cookiePrefs.querySelector(`[name="${k}"]`).checked : false;
+    });
+    writeConsent(choices);
+    if (location.hash === '#temoins') { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} }
+    if (cookiePrefs.open) cookiePrefs.close();
+  })
+);
+window.pmpConsent = readConsent();
+showBanner(!window.pmpConsent);
+if (location.hash === '#temoins') openCookiePrefs();
 
 </script>
 </body>

@@ -229,6 +229,45 @@ TR = {
     "Voir nos offres sur Jobillico ↗": "View our openings on Jobillico ↗",
     "(s'ouvre dans un nouvel onglet)": "(opens in a new tab)",
     "Suivez-nous": "Follow us",
+    "Gérer mes témoins": "Manage cookies",
+    "Témoins (cookies)": "Cookies",
+    "Un témoin est un petit fichier enregistré par votre navigateur lorsque vous visitez un site Web. Notre site utilise des témoins et des technologies semblables, regroupés en quatre catégories :":
+        "A cookie is a small file stored by your browser when you visit a website. Our site uses cookies and similar technologies, grouped into four categories:",
+    "Essentiels :": "Essential:",
+    "nécessaires au fonctionnement et à la sécurité du site, par exemple la protection contre les robots et l'enregistrement de vos choix en matière de témoins. Ils ne peuvent pas être désactivés.":
+        "required for the site to work and stay secure, for example bot protection and saving your cookie choices. They cannot be turned off.",
+    "Fonctionnels :": "Functional:",
+    "mémorisent vos préférences, comme la langue d'affichage. Désactivés par défaut.": "remember your preferences, such as the display language. Off by default.",
+    "Mesure d'audience :": "Analytics:",
+    "nous aident à comprendre, de façon globale, comment le site est consulté afin de l'améliorer. Désactivés par défaut.":
+        "help us understand, in aggregate, how the site is used so we can improve it. Off by default.",
+    "Marketing :": "Marketing:",
+    "servent à mesurer l'efficacité de nos publicités ou à vous présenter des contenus pertinents sur d'autres sites. Désactivés par défaut.":
+        "used to measure the effectiveness of our advertising or to show you relevant content on other sites. Off by default.",
+    "Les témoins non essentiels ne sont activés qu'avec votre consentement, donné au moyen de la bannière affichée lors de votre première visite. Vous pouvez modifier votre choix en tout temps grâce au lien « Gérer mes témoins », au bas de chaque page. Votre choix est conservé 12 mois ; nous vous le redemanderons ensuite.":
+        "Non-essential cookies are only enabled with your consent, given through the banner shown on your first visit. You can change your choice at any time using the \u201cManage cookies\u201d link at the bottom of every page. Your choice is kept for 12 months, after which we will ask you again.",
+    "Certains contenus du site proviennent de tiers : les images sont hébergées par Wix.com et les polices de caractères par Google Fonts. Ces services reçoivent l'adresse IP de votre appareil afin d'afficher ces contenus. Vous pouvez aussi bloquer ou supprimer les témoins dans les réglages de votre navigateur.":
+        "Some content comes from third parties: images are hosted by Wix.com and fonts by Google Fonts. These services receive your device's IP address in order to display this content. You can also block or delete cookies in your browser settings.",
+    "Votre vie privée, votre choix": "Your privacy, your choice",
+    "Nous utilisons des témoins essentiels au fonctionnement du site. Avec votre accord, nous pourrions aussi utiliser des témoins fonctionnels, de mesure d'audience et de marketing. Vous pouvez modifier votre choix en tout temps.":
+        "We use cookies that are essential for the site to work. With your consent, we may also use functional, analytics and marketing cookies. You can change your choice at any time.",
+    "En savoir plus": "Learn more",
+    "Tout refuser": "Reject all",
+    "Tout accepter": "Accept all",
+    "Personnaliser": "Customize",
+    "Choisissez les catégories de témoins que vous acceptez. Seuls les témoins essentiels sont actifs par défaut.":
+        "Choose which categories of cookies you accept. Only essential cookies are active by default.",
+    "Essentiels": "Essential",
+    "Fonctionnement et sécurité du site, enregistrement de vos choix.": "Site operation and security, saving your choices.",
+    "Toujours actifs": "Always active",
+    "Fonctionnels": "Functional",
+    "Mémorisation de vos préférences, comme la langue.": "Remembering your preferences, such as language.",
+    "Mesure d'audience": "Analytics",
+    "Statistiques globales de fréquentation, pour améliorer le site.": "Aggregate traffic statistics, to improve the site.",
+    "Marketing": "Marketing",
+    "Mesure de l'efficacité de nos publicités et contenus pertinents sur d'autres sites.": "Measuring our advertising and showing relevant content on other sites.",
+    "Enregistrer mes choix": "Save my choices",
+    "· Votre choix est conservé 12 mois.": "· Your choice is kept for 12 months.",
     "Nos piliers": "Our pillars",
     "Au quotidien, nous visons l'excellence par :": "Every day, we strive for excellence through:",
     "Fierté": "Pride",
